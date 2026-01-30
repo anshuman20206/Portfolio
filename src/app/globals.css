@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 262 83% 58%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+    --radius: 0.75rem;
+    
+    --gradient-start: 221 83% 53%;
+    --gradient-mid: 262 83% 58%;
+    --gradient-end: 221 83% 53%;
+    --gradient-alt: 262 83% 58%;
+
+    --mesh-color-1: 221 83% 53%;
+    --mesh-color-2: 262 83% 58%;
+    --mesh-color-3: 210 40% 96.1%;
+    --mesh-color-4: 215 20% 65%;
+  }
+ 
+  .dark {
+    --background: 224 71.4% 4.1%; /* Midnight Navy */
+    --foreground: 210 40% 98%; /* Soft White */
+    --card: 224 71.4% 4.1% / 0.75;
+    --card-foreground: 210 40% 98%;
+    --popover: 224 71.4% 4.1%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 182 100% 75%; /* Electric Blue */
+    --primary-foreground: 224 71.4% 4.1%;
+    --secondary: 262 100% 60%; 
+    --secondary-foreground: 210 40% 98%;
+    --muted: 220 14.3% 15.9%;
+    --muted-foreground: 220 8.9% 63.1%;
+    --accent: 270 100% 65%; /* Bright Violet */
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 182 100% 75% / 0.2; /* Electric Blue transparent */
+    --input: 220 14.3% 25.9% / 0.5;
+    --ring: 182 100% 75%;
+    
+    --gradient-start: 182 100% 75%;
+    --gradient-mid: 262 80% 60%;
+    --gradient-end: 270 100% 65%;
+    --gradient-alt: 180 80% 60%;
+
+    --mesh-color-1: 182 100% 75%;
+    --mesh-color-2: 270 100% 65%;
+    --mesh-color-3: 262 100% 50%;
+    --mesh-color-4: 180 80% 60%;
+  }
+
+  .theme-forest {
+    --primary: 145 63% 49%; /* Forest Green */
+    --primary-foreground: 210 40% 98%;
+    --accent: 95 53% 51%; /* Lime Green */
+    --accent-foreground: 24 9.8% 10%;
+    --border: 145 63% 49% / 0.2;
+    --ring: 145 63% 49%;
+
+    --gradient-start: 145 63% 49%;
+    --gradient-mid: 95 53% 51%;
+    --gradient-end: 160 60% 40%;
+    --gradient-alt: 130 50% 55%;
+
+    --mesh-color-1: 145 63% 49%;
+    --mesh-color-2: 95 53% 51%;
+    --mesh-color-3: 160 60% 40%;
+    --mesh-color-4: 130 50% 55%;
+  }
+
+  .theme-sunset {
+    --primary: 25 95% 53%; /* Sunset Orange */
+    --primary-foreground: 210 40% 98%;
+    --accent: 340 82% 61%; /* Fiery Red */
+    --accent-foreground: 210 40% 98%;
+    --border: 25 95% 53% / 0.2;
+    --ring: 25 95% 53%;
+    
+    --gradient-start: 25 95% 53%;
+    --gradient-mid: 340 82% 61%;
+    --gradient-end: 5 70% 55%;
+    --gradient-alt: 350 90% 60%;
+
+    --mesh-color-1: 25 95% 53%;
+    --mesh-color-2: 340 82% 61%;
+    --mesh-color-3: 5 70% 55%;
+    --mesh-color-4: 350 90% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .animated-gradient {
+    background: linear-gradient(-45deg, hsl(var(--gradient-start)), hsl(var(--gradient-mid)), hsl(var(--gradient-end)), hsl(var(--gradient-alt)));
+    background-size: 400% 400%;
+    animation: gradient 20s ease infinite;
+  }
+  
+  .gradient-mesh {
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(at 20% 80%, hsl(var(--mesh-color-1) / 0.15) 0px, transparent 50%),
+      radial-gradient(at 80% 20%, hsl(var(--mesh-color-2) / 0.15) 0px, transparent 50%),
+      radial-gradient(at 70% 90%, hsl(var(--mesh-color-3) / 0.1) 0px, transparent 50%),
+      radial-gradient(at 10% 10%, hsl(var(--mesh-color-4) / 0.1) 0px, transparent 50%);
+  }
+
+  @keyframes gradient {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+  
+  .glassmorphic {
+    @apply bg-card/50 backdrop-blur-xl border border-primary/20 shadow-lg shadow-black/20;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+  }
+
+  .glow-on-hover {
+    @apply transition-all duration-300;
+  }
+  .glow-on-hover:hover {
+    @apply shadow-[0_0_15px_hsl(var(--primary)/0.5),_0_0_30px_hsl(var(--accent)/0.3)];
+  }
+
+  .fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

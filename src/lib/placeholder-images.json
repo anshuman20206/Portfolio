@@ -1,0 +1,28 @@
+{
+  "placeholderImages": [
+    {
+      "id": "project-atm",
+      "description": "Screenshot of the Secure ATM Transaction System.",
+      "imageUrl": "/images/Gemini_Generated_Image_48en5048en5048en.png",
+      "imageHint": "atm interface"
+    },
+    {
+      "id": "project-campus",
+      "description": "Screenshot of the Campus Fusion Community Platform.",
+      "imageUrl": "/images/Screenshot 2026-01-30 164807.png",
+      "imageHint": "community platform"
+    },
+    {
+      "id": "project-ai-toolkit",
+      "description": "Image for the Tech Deck AI Developer Toolkit.",
+      "imageUrl": "/images/Screenshot 2026-01-30 173918.png",
+      "imageHint": "ai toolkit"
+    },
+    {
+      "id": "about-visual",
+      "description": "A profile picture of Anshuman Singh.",
+      "imageUrl": "/images/profile.jpg",
+      "imageHint": "profile picture"
+    }
+  ]
+}
